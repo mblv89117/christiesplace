@@ -6,7 +6,8 @@ Astro static site for **Christie's Place** — non-medical senior supportive liv
 **Phone:** (725) 577-6511  
 **Email:** manny.barela2026@gmail.com  
 **Address:** 105 S Cimarron Rd, Las Vegas, NV 89145  
-**Domain:** https://christiesplacevegas.com (GoDaddy)
+**Domain:** https://christiesplacevegas.com (GoDaddy)  
+**GitHub:** https://github.com/mblv89117/christiesplace
 
 ---
 
@@ -65,12 +66,36 @@ npm run preview  # Test production build locally
 
 ### Deploy to Cloudflare Pages (Recommended — Free)
 
-1. Push repo to GitHub
-2. Cloudflare Pages → Connect repo
-3. Build command: `npm run build`
-4. Output directory: `dist`
-5. Set `SITE_URL=https://christiesplacevegas.com` in environment variables
-6. Point GoDaddy DNS to Cloudflare Pages (see below)
+**Repo:** [github.com/mblv89117/christiesplace](https://github.com/mblv89117/christiesplace)
+
+1. Push this folder to GitHub (if not already):
+   ```bash
+   git remote add origin https://github.com/mblv89117/christiesplace.git
+   git push -u origin main
+   ```
+2. [Cloudflare Dashboard](https://dash.cloudflare.com) → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**
+3. Select **mblv89117/christiesplace**
+4. Build settings:
+
+   | Setting | Value |
+   |---------|--------|
+   | Production branch | `main` |
+   | Framework preset | **Astro** |
+   | Build command | `npm run build` |
+   | Build output directory | `dist` |
+
+5. Environment variables (Production):
+
+   | Variable | Value |
+   |----------|--------|
+   | `SITE_URL` | `https://christiesplacevegas.com` |
+   | `NODE_VERSION` | `20` |
+   | `FORMSPREE_FORM_ID` | *(after Formspree setup)* |
+   | `CURRENT_AVAILABILITY` | `2` |
+
+6. **Save and Deploy**
+7. **Custom domains** → add `christiesplacevegas.com` and `www.christiesplacevegas.com`
+8. Point GoDaddy nameservers to Cloudflare (recommended) — see below
 
 ### GoDaddy DNS (christiesplacevegas.com)
 
