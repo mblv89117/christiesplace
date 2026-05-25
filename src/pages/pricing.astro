@@ -1,0 +1,123 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import CTABlock from '../components/CTABlock.astro';
+import { site } from '../config/site';
+---
+
+<BaseLayout
+  title="Affordable Senior Living Las Vegas $2,500/mo"
+  description="All-inclusive senior supportive living for $2,500/month in Las Vegas. Compare our pricing to traditional assisted living. Schedule a tour today."
+>
+  <Hero
+    headline={`Affordable Senior Living in Las Vegas — $${site.pricing.monthlyRate.toLocaleString()}/Month`}
+    subheadline="All-inclusive supportive living at a price that makes sense for families."
+    compact={true}
+    showImage={false}
+  />
+
+  <section class="section">
+    <div class="container">
+      <h2 class="text-center">One Simple Monthly Rate</h2>
+      <p class="lead text-center mx-auto">
+        {`For $${site.pricing.monthlyRate.toLocaleString()}/month, residents receive everything they need for comfortable supportive living. No hidden fees. No surprise charges.`}
+      </p>
+      <ul class="pricing-list">
+        <li>Furnished private room</li>
+        <li>Three home-cooked meals daily plus snacks</li>
+        <li>Housekeeping and laundry</li>
+        <li>Transportation to appointments and errands</li>
+        <li>Daily activities and companionship</li>
+        <li>24/7 caregiver presence</li>
+        <li>Medication reminders (self-administered)</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <h2 class="text-center">How Christie's Place Compares</h2>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th></th>
+              <th>Christie's Place</th>
+              <th>Traditional Assisted Living (Las Vegas avg.)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Monthly cost</td>
+              <td><strong>{`$${site.pricing.monthlyRate.toLocaleString()}`}</strong></td>
+              <td>$4,000–$6,000+</td>
+            </tr>
+            <tr>
+              <td>Environment</td>
+              <td>Real home, 6 residents</td>
+              <td>Large facility, 50–200+ residents</td>
+            </tr>
+            <tr>
+              <td>Meals</td>
+              <td>Home-cooked daily</td>
+              <td>Institutional dining</td>
+            </tr>
+            <tr>
+              <td>Personal attention</td>
+              <td>High — small setting</td>
+              <td>Varies — larger staff ratios</td>
+            </tr>
+            <tr>
+              <td>Medical care</td>
+              <td>Not provided</td>
+              <td>Often included (varies)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="disclaimer">
+        <p><strong>Important:</strong> Christie's Place is not a licensed assisted living facility. We provide supportive living for independent seniors — not medical or nursing care.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container text-center">
+      <h2>Current Availability</h2>
+      <p class="lead mx-auto">
+        We currently have <strong>{site.pricing.currentAvailability} room{site.pricing.currentAvailability !== 1 ? 's' : ''} available</strong> (of {site.pricing.maxResidents} total).
+        We keep our home at {site.pricing.maxResidents} residents maximum. When a room opens, it fills quickly.
+      </p>
+      <div class="btn-group" style="justify-content: center;">
+        <a href="/contact" class="btn btn--primary" data-cta="schedule-tour" data-location="pricing">Schedule a Tour</a>
+        <a href={`tel:${site.phone}`} class="btn btn--phone" data-track="phone_click">Call {site.phoneDisplay}</a>
+      </div>
+    </div>
+  </section>
+
+  <CTABlock />
+</BaseLayout>
+
+<style>
+  .pricing-list {
+    max-width: 28rem;
+    margin: 2rem auto;
+    list-style: none;
+    padding: 0;
+  }
+
+  .pricing-list li {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--color-border);
+    padding-left: 1.75rem;
+    position: relative;
+  }
+
+  .pricing-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--color-sage);
+    font-weight: 700;
+  }
+</style>

@@ -1,0 +1,47 @@
+---
+import { site } from '../config/site';
+---
+
+<div class="mobile-bar">
+  <a href={`tel:${site.phone}`} class="mobile-bar__btn mobile-bar__btn--call" data-track="phone_click">
+    Call Now
+  </a>
+  <a href="/contact" class="mobile-bar__btn mobile-bar__btn--tour" data-cta="schedule-tour" data-location="mobile-bar">
+    Schedule Tour
+  </a>
+</div>
+
+<style>
+  .mobile-bar {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 99;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.12);
+  }
+
+  .mobile-bar__btn {
+    flex: 1;
+    text-align: center;
+    padding: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+
+  .mobile-bar__btn--call {
+    background: var(--color-teal);
+    color: white;
+  }
+
+  .mobile-bar__btn--tour {
+    background: var(--color-sage);
+    color: white;
+  }
+
+  @media (min-width: 768px) {
+    .mobile-bar { display: none; }
+  }
+</style>

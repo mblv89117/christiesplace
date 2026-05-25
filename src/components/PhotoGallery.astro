@@ -1,0 +1,65 @@
+---
+import { site } from '../config/site';
+
+const photos = [
+  site.images.exterior,
+  site.images.livingRoom,
+  site.images.diningKitchen,
+];
+---
+
+<section class="section section--alt gallery">
+  <div class="container">
+    <h2 class="text-center">Tour Our Home</h2>
+    <p class="lead text-center mx-auto">
+      A real Las Vegas home — not a facility. See the warm common areas, kitchen, and welcoming exterior for yourself on a personal tour.
+    </p>
+    <div class="gallery__grid">
+      {photos.map((photo) => (
+        <figure class="gallery__item">
+          <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .gallery__grid {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+
+  @media (min-width: 768px) {
+    .gallery__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .gallery__item {
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--color-border);
+  }
+
+  .gallery__item img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+  }
+
+  @media (min-width: 768px) {
+    .gallery__item img {
+      height: 200px;
+    }
+  }
+
+  .gallery__item:hover img {
+    transform: scale(1.03);
+  }
+</style>

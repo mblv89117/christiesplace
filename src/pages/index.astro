@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import CTABlock from '../components/CTABlock.astro';
+import FAQ from '../components/FAQ.astro';
+import Photo from '../components/Photo.astro';
+import PhotoGallery from '../components/PhotoGallery.astro';
+import { site } from '../config/site';
+import { faqItems, services, includedServices } from '../data/content';
+---
+
+<BaseLayout
+  title="Senior Living Home Las Vegas"
+  description="Small senior living home for 6 independent seniors in Las Vegas. Home-cooked meals, housekeeping & transportation from $2,500/mo. Schedule a tour."
+  schemaType="FAQPage"
+  faqItems={faqItems.slice(0, 5)}
+>
+  <Hero
+    headline="A Small Senior Living Home in Las Vegas — Where Independence Meets Support"
+    subheadline={`Christie's Place is a warm, home-like community for just 6 independent seniors. Enjoy home-cooked meals, housekeeping, transportation, and companionship — all for $${site.pricing.monthlyRate.toLocaleString()}/month in a real home near Summerlin.`}
+  />
+  <TrustStrip />
+
+  <section class="section">
+    <div class="container">
+      <h2 class="text-center">More Than a Facility — It's a Home</h2>
+      <p class="lead mx-auto text-center">
+        At Christie's Place, we believe senior living should feel like home — not a hospital. Our small, intimate setting on Cimarron Road in Las Vegas gives each of our 6 residents the attention, comfort, and community they deserve.
+      </p>
+      <p class="lead mx-auto text-center">
+        Whether you're an independent senior ready to simplify life or an adult child searching for a safe, affordable option for your parent, Christie's Place offers supportive living at a fraction of the cost of traditional assisted living.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <h2 class="text-center">Everything You Need to Live Comfortably</h2>
+      <div class="grid-3" style="margin-top: 2rem;">
+        {includedServices.map((s) => (
+          <div class="card">
+            <h3>{s.title}</h3>
+            <p>{s.description}</p>
+          </div>
+        ))}
+      </div>
+      <p class="text-center" style="margin-top: 2rem;">
+        <a href="/services" class="btn btn--secondary">View All Services</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid-2" style="align-items: center;">
+      <div>
+        <h2>A Perfect Fit for Independent Seniors</h2>
+        <p>Christie's Place is ideal for seniors who:</p>
+        <ul>
+          <li>Are 55 or older and largely independent</li>
+          <li>Can manage their own personal care and daily activities</li>
+          <li>Self-administer their own medications</li>
+          <li>Want to leave behind the burden of home maintenance</li>
+          <li>Are looking for community, meals, and companionship in a safe home</li>
+        </ul>
+        <a href="/services/senior-living-home" class="btn btn--secondary">Learn More About Our Home</a>
+      </div>
+      <Photo src={site.images.livingRoom.src} alt={site.images.livingRoom.alt} loading="eager" />
+    </div>
+  </section>
+
+  <section class="section section--sage">
+    <div class="container text-center">
+      <h2>{`Supportive Living at $${site.pricing.monthlyRate.toLocaleString()}/Month`}</h2>
+      <p class="lead mx-auto">
+        Traditional assisted living in Las Vegas often costs $4,000–$6,000+ per month. Christie's Place keeps costs down by focusing on what matters most — a real home, great meals, and genuine care — without the overhead of a large facility.
+      </p>
+      <a href="/pricing" class="btn btn--primary">See Pricing & Availability</a>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <h2 class="text-center">Our Services</h2>
+      <div class="grid-3" style="margin-top: 2rem;">
+        {services.map((s) => (
+          <a href={s.href} class="card service-link">
+            <span class="service-icon" aria-hidden="true">{s.icon}</span>
+            <h3>{s.title}</h3>
+            <p>{s.description}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <PhotoGallery />
+
+  <section class="section">
+    <div class="container">
+      <h2 class="text-center">Common Questions</h2>
+      <div style="margin: 2rem auto 0; max-width: 42rem;">
+        <FAQ items={faqItems} limit={5} />
+      </div>
+      <p class="text-center" style="margin-top: 1.5rem;">
+        <a href="/faq">See All FAQs →</a>
+      </p>
+    </div>
+  </section>
+
+  <CTABlock />
+</BaseLayout>
+
+<style>
+  .service-link {
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: block;
+  }
+
+  .service-link:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+    text-decoration: none;
+  }
+
+  .service-icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+</style>

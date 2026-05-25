@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import CTABlock from '../components/CTABlock.astro';
+import Photo from '../components/Photo.astro';
+import { site } from '../config/site';
+---
+
+<BaseLayout
+  title="About Christie's Place"
+  description="Learn about Christie's Place — a warm, home-like senior living community for 6 independent seniors on Cimarron Rd near Summerlin, Las Vegas."
+>
+  <Hero
+    headline="A Real Home for Independent Seniors in Las Vegas"
+    subheadline="Christie's Place was created for seniors who want support, community, and home-cooked meals — without giving up their independence or paying facility prices."
+    compact={true}
+    imageSrc={site.images.exterior.src}
+    imageAlt={site.images.exterior.alt}
+  />
+
+  <section class="section">
+    <div class="container grid-2" style="align-items: start;">
+      <div class="prose">
+        <h2>Why We Built Christie's Place</h2>
+        <p>
+          {site.owner.name} saw a gap in Las Vegas senior living: large facilities with high prices and institutional environments, but few options for independent seniors who just wanted a safe, warm home with meals and support.
+        </p>
+        <p>
+          Christie's Place was built to fill that gap — a real home on Cimarron Road where just 6 residents enjoy personalized attention, home-cooked meals, and the companionship of neighbors and caregivers who genuinely care.
+        </p>
+      </div>
+      <Photo src={site.images.livingRoom.src} alt={site.images.livingRoom.alt} />
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container grid-2" style="align-items: center;">
+      <div>
+        <h2>Meet {site.owner.name}</h2>
+        <p class="owner-title">{site.owner.title}</p>
+        {site.owner.bio.split('\n\n').map((para) => (
+          <p class="prose">{para}</p>
+        ))}
+      </div>
+      <div class="about-owner">
+        <img src={site.logo} alt={site.logoAlt} class="about-owner__logo" width="220" height="auto" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Our Mission</h2>
+      <p>
+        To provide independent seniors in Las Vegas with a safe, warm, home-like environment where they can enjoy home-cooked meals, daily support, and genuine community — while maintaining the dignity and independence they deserve.
+      </p>
+
+      <h2>Why We Keep It Small</h2>
+      <p>Large senior living facilities can feel impersonal. At Christie's Place, we cap our home at 6 residents so that:</p>
+      <ul>
+        <li>Every resident is known by name</li>
+        <li>Meals are prepared with individual preferences in mind</li>
+        <li>The home stays quiet, calm, and comfortable</li>
+        <li>Families can trust their loved one is truly cared for — not just housed</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <h2>Important to Know</h2>
+      <div class="disclaimer">
+        <p><strong>Christie's Place is a non-medical senior supportive living home.</strong> We are not a skilled nursing facility, hospital, or licensed assisted living facility. We do not provide:</p>
+        <ul>
+          <li>Hands-on personal care (bathing, dressing, toileting)</li>
+          <li>Medication administration</li>
+          <li>Medical care or nursing services</li>
+          <li>Memory care or dementia-specific programming</li>
+        </ul>
+        <p>Our residents are independent seniors who can manage their own daily activities and self-administer their medications.</p>
+      </div>
+    </div>
+  </section>
+
+  <CTABlock />
+</BaseLayout>
+
+<style>
+  .owner-title {
+    color: var(--color-sage-dark);
+    font-weight: 600;
+    margin-top: -0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .about-owner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .about-owner__logo {
+    max-width: 16rem;
+    height: auto;
+    background: white;
+    border-radius: var(--radius);
+    padding: 1rem;
+    box-shadow: var(--shadow);
+  }
+</style>

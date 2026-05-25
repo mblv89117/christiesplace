@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import CTABlock from '../../components/CTABlock.astro';
+---
+
+<BaseLayout
+  title="Senior Transportation Las Vegas"
+  description="Rides to appointments, daily activities & 24/7 caregiver presence at Christie's Place — a small senior living home in Las Vegas."
+>
+  <Hero
+    headline="Transportation, Activities & Companionship"
+    subheadline="Get where you need to go, stay connected, and enjoy daily life with friendly neighbors and caregivers."
+    compact={true}
+  />
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Rides When You Need Them</h2>
+      <p>We provide transportation to:</p>
+      <ul>
+        <li>Medical appointments</li>
+        <li>Essential errands (pharmacy, grocery)</li>
+        <li>Personal appointments within reasonable distance of our home</li>
+      </ul>
+
+      <h2>Stay Engaged and Connected</h2>
+      <ul>
+        <li>Games, puzzles, and card games</li>
+        <li>Conversation and social time</li>
+        <li>Seasonal activities and celebrations</li>
+        <li>Quiet reading and relaxation time</li>
+        <li>Community events (as available)</li>
+      </ul>
+
+      <h2>Someone Is Always Here</h2>
+      <p>
+        Our caregivers provide friendly companionship throughout the day and maintain a 24/7 presence in the home. This is not medical supervision — it's the reassurance that someone caring is always nearby.
+      </p>
+    </div>
+  </section>
+
+  <CTABlock />
+</BaseLayout>

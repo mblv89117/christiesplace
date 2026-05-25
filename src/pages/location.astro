@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import CTABlock from '../components/CTABlock.astro';
+import PhotoGallery from '../components/PhotoGallery.astro';
+import { site } from '../config/site';
+---
+
+<BaseLayout
+  title="Senior Living Near Summerlin Las Vegas"
+  description="Christie's Place is located at 105 S Cimarron Rd, Las Vegas — serving independent seniors near Summerlin and west Las Vegas."
+>
+  <Hero
+    headline="Senior Living Near Summerlin, Las Vegas"
+    subheadline={`Conveniently located on Cimarron Road in west Las Vegas — close to Summerlin, Spring Valley, and the 215 corridor.`}
+    compact={true}
+    imageSrc={site.images.exterior.src}
+    imageAlt={site.images.exterior.alt}
+  />
+
+  <section class="section">
+    <div class="container grid-2">
+      <div class="prose">
+        <h2>Our Address</h2>
+        <p>
+          <strong>{site.name}</strong><br />
+          {site.address.street}<br />
+          {site.address.city}, {site.address.state} {site.address.zip}
+        </p>
+        <p>
+          <a href={`tel:${site.phone}`} data-track="phone_click">{site.phoneDisplay}</a><br />
+          <a href={`mailto:${site.email}`} data-track="email_click">{site.email}</a>
+        </p>
+        <p><strong>Hours:</strong> {site.hours}</p>
+        <a
+          href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(site.address.full)}`}
+          class="btn btn--primary"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Get Directions
+        </a>
+      </div>
+      <div class="map-wrap">
+        <iframe
+          title="Map showing Christie's Place location"
+          src={`https://maps.google.com/maps?q=${encodeURIComponent(site.address.full)}&output=embed`}
+          width="100%"
+          height="350"
+          style="border:0; border-radius: 0.5rem;"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <PhotoGallery />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Service Area</h2>
+      <p>
+        Christie's Place serves independent seniors and their families throughout the Las Vegas metro area, with particular convenience for families in:
+      </p>
+      <ul>
+        <li>Summerlin and Summerlin South</li>
+        <li>Spring Valley</li>
+        <li>Enterprise and southwest Las Vegas</li>
+        <li>Centennial Hills</li>
+        <li>West Las Vegas / Cimarron corridor</li>
+      </ul>
+      <p>
+        We welcome families from anywhere in the Las Vegas valley to tour our home and see if Christie's Place is the right fit.
+      </p>
+    </div>
+  </section>
+
+  <CTABlock />
+</BaseLayout>
+
+<style>
+  .map-wrap {
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--color-border);
+  }
+</style>

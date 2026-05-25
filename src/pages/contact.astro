@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { site } from '../config/site';
+---
+
+<BaseLayout
+  title="Schedule a Tour"
+  description={`Schedule a tour of Christie's Place — a small senior living home in Las Vegas. Call ${site.phoneDisplay} or fill out our contact form today.`}
+>
+  <Hero
+    headline="Schedule a Tour or Ask About Availability"
+    subheadline="We'd love to hear from you. Fill out the form below or call us directly — Christie personally responds within 24 hours."
+    compact={true}
+    showImage={false}
+  />
+
+  <section class="section">
+    <div class="container grid-2" style="align-items: start;">
+      <div>
+        <h2>Contact Information</h2>
+        <div class="contact-info">
+          <p>
+            <strong>{site.name}</strong><br />
+            {site.address.full}
+          </p>
+          <p>
+            <strong>Phone:</strong><br />
+            <a href={`tel:${site.phone}`} data-track="phone_click">{site.phoneDisplay}</a>
+          </p>
+          <p>
+            <strong>Email:</strong><br />
+            <a href={`mailto:${site.email}`} data-track="email_click">{site.email}</a>
+          </p>
+          <p>
+            <strong>Hours:</strong><br />
+            {site.hours}
+          </p>
+          <p>
+            <strong>Owner:</strong><br />
+            {site.owner.name}
+          </p>
+        </div>
+        <p class="prose">
+          Whether you're an adult child exploring options for a parent or a senior ready to simplify life, we're here to help. Schedule a tour to see Christie's Place in person — there's no obligation and no pressure.
+        </p>
+      </div>
+      <ContactForm />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-info {
+    background: var(--color-sage-light);
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-info p { margin-bottom: 1rem; }
+  .contact-info p:last-child { margin-bottom: 0; }
+</style>

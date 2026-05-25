@@ -1,0 +1,33 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  class?: string;
+  loading?: 'lazy' | 'eager';
+  width?: number;
+  height?: number;
+}
+
+const { src, alt, class: className, loading = 'lazy', width, height } = Astro.props;
+---
+
+<img
+  src={src}
+  alt={alt}
+  class:list={['photo', className]}
+  loading={loading}
+  width={width}
+  height={height}
+  decoding="async"
+/>
+
+<style>
+  .photo {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--color-border);
+    object-fit: cover;
+  }
+</style>

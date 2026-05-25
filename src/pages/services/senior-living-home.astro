@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Photo from '../../components/Photo.astro';
+import Hero from '../../components/Hero.astro';
+import CTABlock from '../../components/CTABlock.astro';
+import { site } from '../../config/site';
+---
+
+<BaseLayout
+  title="Senior Living Home Las Vegas"
+  description="A real home for 6 independent seniors — not a facility. Furnished rooms, daily meals & community on Cimarron Rd, Las Vegas. Schedule a tour."
+>
+  <Hero
+    headline="A Real Senior Living Home — Not a Facility"
+    subheadline="Christie's Place is a warm, residential home on Cimarron Road where just 6 independent seniors live together like family."
+    imageSrc={site.images.livingRoom.src}
+    imageAlt={site.images.livingRoom.alt}
+  />
+
+  <section class="section">
+    <div class="container grid-2" style="align-items: center;">
+      <div class="prose">
+        <h2>What It Feels Like to Live Here</h2>
+        <p>
+          Imagine a comfortable Las Vegas home with a living room where residents gather for conversation, a kitchen where meals are prepared from scratch, and private bedrooms where you can retreat when you want quiet time.
+        </p>
+        <p>
+          That's Christie's Place. No long hallways, no institutional dining rooms, no impersonal routines. Just a real home with real neighbors.
+        </p>
+      </div>
+      <Photo src={site.images.livingRoom.src} alt={site.images.livingRoom.alt} />
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <h2>Your Private Room</h2>
+      <div class="grid-2" style="margin-top: 1.5rem;">
+        <div class="prose">
+          <p>Each resident enjoys a furnished private bedroom with:</p>
+          <ul>
+            <li>Comfortable bed and furniture</li>
+            <li>Closet and storage space</li>
+            <li>Window with natural light</li>
+            <li>Personal touches welcome — bring photos, decorations, and favorite items</li>
+          </ul>
+        </div>
+        <p class="prose room-note"><em>Private bedroom photos are available during your in-person tour.</em></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>A Typical Day at Christie's Place</h2>
+      <ul>
+        <li><strong>Morning:</strong> Home-cooked breakfast, optional activities or quiet time</li>
+        <li><strong>Midday:</strong> Lunch together, housekeeping rounds</li>
+        <li><strong>Afternoon:</strong> Transportation to appointments, games, or relaxation</li>
+        <li><strong>Evening:</strong> Home-cooked dinner, conversation, evening wind-down</li>
+        <li><strong>Night:</strong> 24/7 caregiver presence for peace of mind</li>
+      </ul>
+
+      <h2>6 Residents. One Home. Zero Impersonality.</h2>
+      <p>
+        With only 6 residents, you'll never feel like a number. Our caregivers know your preferences, your stories, and your routines. Your family will always know who is caring for their loved one.
+      </p>
+      <div class="btn-group">
+        <a href="/contact" class="btn btn--primary" data-cta="schedule-tour" data-location="service-page">Schedule a Tour</a>
+        <a href="/pricing" class="btn btn--secondary">See Pricing</a>
+      </div>
+    </div>
+  </section>
+
+  <CTABlock />
+</BaseLayout>

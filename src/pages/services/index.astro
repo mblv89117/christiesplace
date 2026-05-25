@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import CTABlock from '../../components/CTABlock.astro';
+import { site } from '../../config/site';
+import { services } from '../../data/content';
+---
+
+<BaseLayout
+  title="Senior Living Services Las Vegas"
+  description="Meals, housekeeping, transportation, activities & companionship — all included at Christie's Place, an affordable senior living home in Las Vegas."
+>
+  <Hero
+    headline="Supportive Living Services at Christie's Place"
+    subheadline="Everything included in one simple monthly rate — so you can focus on living, not logistics."
+    compact={true}
+    showImage={false}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-3">
+        {services.map((s) => (
+          <a href={s.href} class="card service-card">
+            <span class="service-icon" aria-hidden="true">{s.icon}</span>
+            <h3>{s.title}</h3>
+            <p>{s.description}</p>
+            <span class="service-card__link">Learn more →</span>
+          </a>
+        ))}
+      </div>
+      <p class="text-center" style="margin-top: 2rem; font-size: 1.15rem; font-weight: 600; color: var(--color-sage-dark);">
+        {`All services included at $${site.pricing.monthlyRate.toLocaleString()}/month.`}
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container prose">
+      <h2>What's Included in Your Stay</h2>
+      <p>
+        At Christie's Place, we believe in simplicity. One monthly rate covers your room, meals, housekeeping, laundry, transportation, activities, and the peace of mind that comes with 24/7 caregiver presence.
+      </p>
+      <p>
+        We are a non-medical supportive living home — we help with daily life, not medical care. Residents remain independent and self-administer their own medications.
+      </p>
+    </div>
+  </section>
+
+  <CTABlock />
+</BaseLayout>
+
+<style>
+  .service-card {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .service-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+    text-decoration: none;
+  }
+
+  .service-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+
+  .service-card__link {
+    margin-top: auto;
+    padding-top: 1rem;
+    color: var(--color-sage-dark);
+    font-weight: 600;
+  }
+</style>

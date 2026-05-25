@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Photo from '../../components/Photo.astro';
+import Hero from '../../components/Hero.astro';
+import CTABlock from '../../components/CTABlock.astro';
+import { site } from '../../config/site';
+---
+
+<BaseLayout
+  title="Home-Cooked Senior Meals Las Vegas"
+  description="Three fresh, home-cooked meals daily plus housekeeping & laundry at Christie's Place — supportive senior living in Las Vegas from $2,500/mo."
+>
+  <Hero
+    headline="Home-Cooked Meals & Daily Support"
+    subheadline="Three fresh meals a day, a clean home, and the daily help that makes independent living easier."
+    imageSrc={site.images.diningKitchen.src}
+    imageAlt={site.images.diningKitchen.alt}
+  />
+
+  <section class="section">
+    <div class="container grid-2" style="align-items: center;">
+      <div class="prose">
+        <h2>Real Food, Made Fresh Daily</h2>
+        <p>
+          No cafeteria trays. No frozen entrees. At Christie's Place, meals are prepared in our home kitchen using fresh ingredients. We accommodate dietary preferences and common restrictions where possible.
+        </p>
+        <ul>
+          <li><strong>Breakfast:</strong> Hot options, fruit, coffee, and juice</li>
+          <li><strong>Lunch:</strong> Hearty midday meal with soup, salad, or sandwich options</li>
+          <li><strong>Dinner:</strong> Home-cooked entrees with sides</li>
+          <li><strong>Snacks:</strong> Available throughout the day</li>
+        </ul>
+      </div>
+      <Photo src={site.images.diningKitchen.src} alt={site.images.diningKitchen.alt} />
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container prose">
+      <h2>A Clean, Comfortable Home</h2>
+      <ul>
+        <li>Regular housekeeping of common areas and your private room</li>
+        <li>Linens and towels laundered for you</li>
+        <li>Trash and recycling handled</li>
+        <li>You focus on enjoying your day — we handle the chores</li>
+      </ul>
+
+      <h2>Support, Not Administration</h2>
+      <p>
+        Our caregivers provide medication reminders to help you stay on schedule. You self-administer your own medications. We do not administer medications or provide medical oversight.
+      </p>
+    </div>
+  </section>
+
+  <CTABlock />
+</BaseLayout>

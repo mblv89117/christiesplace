@@ -1,0 +1,85 @@
+---
+import { site } from '../config/site';
+
+interface Props {
+  headline: string;
+  subheadline?: string;
+  showImage?: boolean;
+  imageSrc?: string;
+  imageAlt?: string;
+  compact?: boolean;
+}
+
+const {
+  headline,
+  subheadline,
+  showImage = true,
+  imageSrc = site.images.exterior.src,
+  imageAlt = site.images.exterior.alt,
+  compact = false,
+} = Astro.props;
+---
+
+<section class:list={['hero', { 'hero--compact': compact }]}>
+  <div class="container hero__grid">
+    <div class="hero__content">
+      <h1>{headline}</h1>
+      {subheadline && <p class="lead">{subheadline}</p>}
+      <slot />
+      <div class="btn-group">
+        <a href="/contact" class="btn btn--primary" data-cta="schedule-tour" data-location="hero">Schedule a Tour</a>
+        <a href={`tel:${site.phone}`} class="btn btn--secondary" data-track="phone_click">Call {site.phoneDisplay}</a>
+      </div>
+    </div>
+    {showImage && (
+      <img
+        src={imageSrc}
+        alt={imageAlt}
+        class="hero__image"
+        loading="eager"
+        decoding="async"
+        width="640"
+        height="480"
+      />
+    )}
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding: 3rem 0 4rem;
+    background: linear-gradient(180deg, var(--color-white) 0%, var(--color-cream) 100%);
+  }
+
+  .hero--compact {
+    padding: 2.5rem 0 3rem;
+  }
+
+  .hero__grid {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  @media (min-width: 768px) {
+    .hero__grid {
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+  }
+
+  .hero h1 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+  }
+
+  .hero__image {
+    width: 100%;
+    height: auto;
+    min-height: 240px;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--color-border);
+  }
+</style>

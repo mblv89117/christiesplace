@@ -1,0 +1,29 @@
+---
+import { site } from '../config/site';
+
+interface Props {
+  headline?: string;
+  text?: string;
+}
+
+const {
+  headline = 'Ready to See Christie\'s Place?',
+  text = `We'd love to show you our home. Schedule a tour today or call ${site.phoneDisplay} to ask about availability.`,
+} = Astro.props;
+---
+
+<section class="cta-block section section--sage">
+  <div class="container text-center">
+    <h2>{headline}</h2>
+    <p class="lead mx-auto">{text}</p>
+    <div class="btn-group" style="justify-content: center;">
+      <a href="/contact" class="btn btn--primary" data-cta="schedule-tour" data-location="cta-block">Schedule a Tour</a>
+      <a href={`tel:${site.phone}`} class="btn btn--phone" data-track="phone_click">Call {site.phoneDisplay}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-block h2 { margin-bottom: 1rem; }
+  .cta-block .lead { margin-bottom: 0; }
+</style>

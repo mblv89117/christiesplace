@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config/site';
+---
+
+<BaseLayout
+  title="Privacy Policy"
+  description="Privacy policy for Christie's Place website — how we collect, use, and protect your information."
+>
+  <section class="section">
+    <div class="container prose">
+      <h1>Privacy Policy</h1>
+      <p><em>Last updated: May 2026</em></p>
+
+      <h2>Introduction</h2>
+      <p>
+        {site.name} ("we," "us," or "our") respects your privacy. This policy explains how we collect, use, and protect information when you visit our website at {site.url} or contact us through our forms.
+      </p>
+
+      <h2>Information We Collect</h2>
+      <p>When you submit our contact form, we may collect:</p>
+      <ul>
+        <li>Your name</li>
+        <li>Phone number</li>
+        <li>Email address</li>
+        <li>Information about who you are inquiring for</li>
+        <li>Your preferred move timeline</li>
+        <li>Any message you include</li>
+      </ul>
+      <p>
+        We may also collect anonymous usage data through Google Analytics and Microsoft Clarity (if enabled), including pages visited, device type, and general location (city/region level).
+      </p>
+
+      <h2>How We Use Your Information</h2>
+      <ul>
+        <li>To respond to your tour requests and inquiries</li>
+        <li>To follow up about availability at Christie's Place</li>
+        <li>To improve our website and understand visitor behavior</li>
+      </ul>
+      <p>We do not sell your personal information to third parties.</p>
+
+      <h2>Form Processing</h2>
+      <p>
+        Contact form submissions are processed through Formspree (or a similar form service) and delivered to {site.email}. Form data is subject to the form provider's privacy policy.
+      </p>
+
+      <h2>Analytics</h2>
+      <p>
+        We use Google Analytics 4 and optionally Microsoft Clarity to understand how visitors use our website. These services may use cookies. You can opt out of Google Analytics by installing the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google Analytics Opt-out Browser Add-on</a>.
+      </p>
+
+      <h2>Data Retention</h2>
+      <p>
+        We retain contact form submissions as long as needed to respond to your inquiry and for our business records. You may request deletion of your information by contacting us.
+      </p>
+
+      <h2>Your Rights</h2>
+      <p>
+        You may request access to, correction of, or deletion of your personal information by contacting us at <a href={`mailto:${site.email}`}>{site.email}</a> or <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a>.
+      </p>
+
+      <h2>Contact Us</h2>
+      <p>
+        {site.name}<br />
+        {site.address.full}<br />
+        <a href={`mailto:${site.email}`}>{site.email}</a><br />
+        <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

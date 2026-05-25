@@ -1,0 +1,72 @@
+---
+interface Props {
+  items: { question: string; answer: string }[];
+  limit?: number;
+}
+
+const { items, limit } = Astro.props;
+const displayItems = limit ? items.slice(0, limit) : items;
+---
+
+<div class="faq">
+  {displayItems.map((item, i) => (
+    <details class="faq__item" data-faq-index={i}>
+      <summary class="faq__question">{item.question}</summary>
+      <div class="faq__answer">
+        <p>{item.answer}</p>
+      </div>
+    </details>
+  ))}
+</div>
+
+<script>
+  document.querySelectorAll('.faq__item').forEach((item) => {
+    item.addEventListener('toggle', () => {
+      if (item.open && typeof gtag === 'function') {
+        const q = item.querySelector('.faq__question')?.textContent || '';
+        gtag('event', 'faq_expand', { question_text: q });
+      }
+    });
+  });
+</script>
+
+<style>
+  .faq {
+    max-width: 42rem;
+  }
+
+  .faq__item {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    margin-bottom: 0.75rem;
+    background: var(--color-white);
+    overflow: hidden;
+  }
+
+  .faq__question {
+    padding: 1rem 1.25rem;
+    font-weight: 600;
+    color: var(--color-brown);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .faq__question::-webkit-details-marker { display: none; }
+
+  .faq__question::before {
+    content: '+ ';
+    color: var(--color-sage);
+    font-weight: 700;
+  }
+
+  .faq__item[open] .faq__question::before {
+    content: '− ';
+  }
+
+  .faq__answer {
+    padding: 0 1.25rem 1rem;
+    color: var(--color-text-muted);
+  }
+
+  .faq__answer p { margin: 0; }
+</style>

@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import FAQ from '../components/FAQ.astro';
+import CTABlock from '../components/CTABlock.astro';
+import { site } from '../config/site';
+import { faqItems } from '../data/content';
+---
+
+<BaseLayout
+  title="Senior Living FAQ Las Vegas"
+  description="Common questions about Christie's Place — a non-medical senior supportive living home for 6 independent seniors in Las Vegas."
+  schemaType="FAQPage"
+  faqItems={faqItems}
+>
+  <Hero
+    headline="Frequently Asked Questions"
+    subheadline="Clear answers about Christie's Place, our services, pricing, and who we're a good fit for."
+    compact={true}
+    showImage={false}
+  />
+
+  <section class="section">
+    <div class="container">
+      <FAQ items={faqItems} />
+      <div class="btn-group" style="margin-top: 2rem;">
+        <a href="/contact" class="btn btn--primary" data-cta="schedule-tour" data-location="faq">Schedule a Tour</a>
+        <a href={`tel:${site.phone}`} class="btn btn--secondary" data-track="phone_click">Call {site.phoneDisplay}</a>
+      </div>
+    </div>
+  </section>
+
+  <CTABlock />
+</BaseLayout>
